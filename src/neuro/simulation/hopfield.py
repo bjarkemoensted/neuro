@@ -6,14 +6,8 @@ from typing import ClassVar
 import numpy as np
 import numpy.typing as npt
 
-type Randomizer = np.random.RandomState|int|None
+from neuro.types import as_randomstate, Randomizer
 
-
-def _as_randomstate(rs: Randomizer) -> np.random.RandomState:
-    """Helper for converting one of various types into a randomstate object."""
-    if not isinstance(rs, np.random.RandomState):
-        rs = np.random.RandomState(rs)
-    return rs
 
 
 def scramble_vector(
@@ -21,7 +15,7 @@ def scramble_vector(
         noise: float,
         randomstate: Randomizer=None
         ) -> npt.NDArray[np.floating]:
-    rs = _as_randomstate(randomstate)
+    rs = as_randomstate(randomstate)
     noise_: npt.NDArray[np.floating] = rs.choice(
         [+1, -1],
         p=[1.0 - noise, noise],
@@ -44,7 +38,7 @@ class HopfieldNetwork:
         """Initializes a Hopfield network, using the input concepts.
         randomstate can be a numpy RandomState, or seed (int/None) used for random data"""
 
-        self.rs = _as_randomstate(randomstate)
+        self.rs = as_randomstate(randomstate)
 
         self.concepts = concepts.copy()
         self.n_concepts, self.dim = self.concepts.shape
@@ -108,7 +102,7 @@ class HopfieldNetwork:
 
     @classmethod
     def init_random(cls, dim: int, n_concepts: int, randomstate: Randomizer=None) -> HopfieldNetwork:
-        rs = _as_randomstate(randomstate)
+        rs = as_randomstate(randomstate)
         concepts = cls._get_random(dim=dim, n=n_concepts, rs=rs)
         inst = HopfieldNetwork(concepts, randomstate=rs)
         return inst
@@ -179,7 +173,7 @@ def simulate_retrieval(
     between the retrieved state and the original concept."""
 
     overlaps: list[float] = []
-    rs = _as_randomstate(seed)
+    rs = as_randomstate(seed)
     for _ in range(n_trials):
         hopfnet = HopfieldNetwork.init_random(dim=n, n_concepts=p, randomstate=rs)
         target = hopfnet.concepts[0]

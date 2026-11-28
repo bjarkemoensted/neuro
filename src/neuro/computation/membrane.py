@@ -99,7 +99,7 @@ def millman(*ions: Ion, **kwargs: Unpack[TempParams]) -> Quantity[float]:
         raise ValueError(f"Ion conductances must be specified for the Millman equation")
 
     pairs = cast(list[tuple[float, Ion]], [(ion.conductance, ion) for ion in ions])
-    g_total = sum(g for g, _ in pairs)
+    g_total = float(sum(g for g, _ in pairs))
 
     weighted = sum(g*ion.E_rev(**kwargs) for g, ion in pairs)
     if weighted == 0:
