@@ -1,6 +1,5 @@
 import math
 import unittest
-from dataclasses import dataclass
 
 from neuro.computation import membrane
 
@@ -15,25 +14,9 @@ def nernst_simple(c_in: float, c_out: float, z: int) -> float:
     return res
 
 
-@dataclass
-class Electrolyte:
-    ion: str
-    c_in: float
-    c_out: float
-    z: int
-
-
-electrolyte_examples = (
-    Electrolyte("Na+", 15, 145, 1),
-    Electrolyte("K+", 140, 5, 1),
-    Electrolyte("Cl-", 10, 110, -1),
-    Electrolyte("Ca2+", 0.0001, 2, 2),
-)
-
-
-class TestNernst(unittest.TestCase):
+class TestMembraneFormulae(unittest.TestCase):
     def setUp(self) -> None:
-        self.examples = electrolyte_examples
+        self.examples = tuple(membrane.example_electrolytes.values())
         return super().setUp()
     
     def test_nernst_potential(self) -> None:
@@ -43,3 +26,16 @@ class TestNernst(unittest.TestCase):
             res = membrane.nernst_potential(ex.c_in, ex.c_out, ex.z).to("mV").magnitude
             # Check that they're within 1mV of each other
             self.assertAlmostEqual(res, res_simple, delta=1)
+
+    def test_goldman_matches_nernst(self) -> None:
+        """Checks that for monovalent single ions, the Goldman equation gives
+        the same results as the Nernst equation"""
+
+        for ion in self.examples:
+            # It gets tricky for multivalent ions - skip those for now
+            if not ion.is_monovalent:
+                continue
+
+            E_nernst = ion.E_rev()
+            E_ghk = membrane.goldman(ion)
+            self.assertEqual(E_ghk, E_nernst)
