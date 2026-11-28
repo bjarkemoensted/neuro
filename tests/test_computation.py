@@ -2,7 +2,7 @@ import math
 import unittest
 from dataclasses import dataclass
 
-from neuro.computation import nernst
+from neuro.computation import membrane
 
 
 def nernst_simple(c_in: float, c_out: float, z: int) -> float:
@@ -40,6 +40,6 @@ class TestNernst(unittest.TestCase):
         for ex in self.examples:
             print(ex)
             res_simple = nernst_simple(ex.c_in, ex.c_out, ex.z)
-            res = nernst.nernst_potential(ex.c_in, ex.c_out, ex.z).to("mV").magnitude
+            res = membrane.nernst_potential(ex.c_in, ex.c_out, ex.z).to("mV").magnitude
             # Check that they're within 1mV of each other
             self.assertAlmostEqual(res, res_simple, delta=1)
