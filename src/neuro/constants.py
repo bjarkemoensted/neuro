@@ -5,6 +5,8 @@ import pint
 # Create a registry for units
 ureg = pint.UnitRegistry()
 
+POTENTIAL_UNIT = ureg.millivolts
+
 
 def _passthrough[T](cls_: T) -> T:
     """Setting Q_ as an alias of ureg.Quantity is recommended, but causes some type checking hiccups.

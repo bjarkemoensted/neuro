@@ -87,7 +87,7 @@ def nernst_potential(
     rtf = _rtf_frac(**kwargs)
     res = conc * rtf / float(z)
 
-    return res.to(constants.ureg.millivolts)
+    return res.to(constants.POTENTIAL_UNIT)
 
 
 def millman(*ions: Ion, **kwargs: Unpack[TempParams]) -> Quantity[float]:
@@ -107,7 +107,7 @@ def millman(*ions: Ion, **kwargs: Unpack[TempParams]) -> Quantity[float]:
 
     res = weighted/g_total
     
-    return res.to(constants.ureg.millivolts)
+    return res.to(constants.POTENTIAL_UNIT)
 
 
 def goldman(*ions: Ion, **kwargs: Unpack[TempParams]) -> Quantity[float]:
@@ -117,8 +117,8 @@ def goldman(*ions: Ion, **kwargs: Unpack[TempParams]) -> Quantity[float]:
         raise NotImplementedError("Goldman equation for multivalent ions isn't implemented (yet)")
 
     rtf = _rtf_frac(**kwargs)
-    numerator = Quantity(0.0)
-    denominator = Quantity(0.0)
+    numerator = 0.0
+    denominator = 0.0
 
     for ion in ions:
         if ion.permeability is None:
@@ -134,7 +134,7 @@ def goldman(*ions: Ion, **kwargs: Unpack[TempParams]) -> Quantity[float]:
 
     frac = numerator/denominator
     res = rtf*math.log(frac)
-    return res.to(constants.ureg.millivolts)
+    return res.to(constants.POTENTIAL_UNIT)
 
 
 # Typical attributes for some common electrolytes
