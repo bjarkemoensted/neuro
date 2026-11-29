@@ -32,12 +32,12 @@ def simulate_ou_process(
     for i in range(len(t)-1):
         # Contribution from the resistive current
         V_current = V[i]
-        leak_term = -(V_current - V_L)/tau
+        leak_contribution = -(V_current - V_L)/tau
 
         # Contribution from the noise
         Z = rs.randn()
         noise_term = mu + noise_coeff*Z
-        dV = (leak_term + noise_term)*dt
+        dV = leak_contribution*dt + noise_term
         V[i+1] = V_current + dV
 
     return t, V
