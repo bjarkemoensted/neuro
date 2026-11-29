@@ -1,7 +1,7 @@
 import numpy as np
 import numpy.typing as npt
 
-from neuro.types import as_randomstate, Randomizer
+from neuro.types import Randomizer, as_randomstate
 
 
 def simulate_ou_process(

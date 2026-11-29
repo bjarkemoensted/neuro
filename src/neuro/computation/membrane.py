@@ -1,11 +1,10 @@
-from dataclasses import dataclass
 import math
-from typing import cast, Literal, TypedDict, Unpack
+from dataclasses import dataclass
+from typing import Literal, TypedDict, Unpack, cast
 
 from pint import Quantity
 
 from neuro import constants
-
 
 CELSIUS_OFFSET = 273.15
 BODY_TEMP_C = 37.0
@@ -34,7 +33,7 @@ class Ion:
 
     def __post_init__(self) -> None:
         if self.z == 0:
-            raise ValueError(f"An ion must have nonzero charge by definition!")
+            raise ValueError("An ion must have nonzero charge by definition!")
 
     @property
     def is_monovalent(self) -> bool:
@@ -96,7 +95,7 @@ def millman(*ions: Ion, **kwargs: Unpack[TempParams]) -> Quantity[float]:
 
     # Make sure each ion has a conductance defined
     if any(ion.conductance is None for ion in ions):
-        raise ValueError(f"Ion conductances must be specified for the Millman equation")
+        raise ValueError("Ion conductances must be specified for the Millman equation")
 
     pairs = cast(list[tuple[float, Ion]], [(ion.conductance, ion) for ion in ions])
     g_total = float(sum(g for g, _ in pairs))
