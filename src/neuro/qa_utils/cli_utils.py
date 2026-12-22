@@ -7,7 +7,7 @@ def run_in_cli(
         args: tuple[str, ...],
         capture_output: bool=True,
         text: bool=True,
-        check: bool=True
+        check: bool=False
         ) -> subprocess.CompletedProcess[str]:
     """Run the provided arguments from command line and return the completed process"""
     
